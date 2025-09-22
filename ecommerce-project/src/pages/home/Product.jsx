@@ -4,6 +4,7 @@ import { formatMoney } from '../../utils/money'
 
 export function Product({ product, loadCart }) {
     const [quantity, setQuantity] = useState(1);
+    const [addedToCart, setAddedToCart] = useState(false);
 
     const addToCart = async () => {
         await axios.post('/api/cart-items', {
@@ -11,6 +12,10 @@ export function Product({ product, loadCart }) {
             quantity
         })
         await loadCart();
+        setAddedToCart(true);
+        setTimeout(() => {
+            setAddedToCart(false);
+        }, 3000);
     }
 
     const handleQuantityChange = (e) => {
@@ -52,7 +57,7 @@ export function Product({ product, loadCart }) {
                 </select>
             </div>
             <div className="product-spacer"></div>
-            <div className="added-to-cart">
+            <div className="added-to-cart" style={{ opacity: addedToCart ? 1 : 0 }}>
                 <img src="images/icons/checkmark.png" />
                 Added
             </div>
