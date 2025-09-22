@@ -1,9 +1,7 @@
 import { it, expect, describe, vi, beforeEach } from 'vitest';
-import userEvent from '@testing-library/user-event';
 import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import axios from 'axios';
-import { Product } from './Product';
 import { HomePage } from './HomePage';
 
 
