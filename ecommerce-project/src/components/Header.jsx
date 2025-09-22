@@ -1,11 +1,21 @@
 import { Link } from 'react-router';
+import { useState } from 'react';
+import { useNavigate } from 'react-router';
 import './header.css';
 
 export function Header({ cart }) {
+    const [searchQuery, setSearchQuery] = useState('');
+    const navigate = useNavigate();
+
     let totalQuantity = 0;
     cart.forEach(item => {
         totalQuantity += item.quantity;
     });
+
+    function handleSearchClick() {
+        navigate('/?search=' + searchQuery);
+    }
+
     return (
         <>
             <div className="header">
@@ -19,9 +29,14 @@ export function Header({ cart }) {
                 </div>
 
                 <div className="middle-section">
-                    <input className="search-bar" type="text" placeholder="Search" />
+                    <input 
+                        className="search-bar"
+                        type="text"
+                        placeholder="Search"
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)} />
 
-                    <button className="search-button">
+                    <button className="search-button" onClick={handleSearchClick}>
                         <img className="search-icon" src="images/icons/search-icon.png" />
                     </button>
                 </div>
