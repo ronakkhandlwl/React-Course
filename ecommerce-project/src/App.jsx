@@ -5,6 +5,7 @@ import { Orders } from './pages/orders/Orders'
 import './App.css'
 import { useState, useEffect } from 'react'
 import axios from 'axios'
+import { Tracking } from './pages/tracking/Tracking'
 
 window.axios = axios;
 
@@ -24,6 +25,7 @@ function App() {
       <Route index element={<HomePage cart={cart} loadCart={loadCart} />} />
       <Route path="checkout" element={<CheckoutPage cart={cart} loadCart={loadCart} />} />
       <Route path="orders" element={<Orders cart={cart} />} />
+      <Route path="tracking" element={<Tracking cart={cart} />} />
     </Routes>
   )
 }
